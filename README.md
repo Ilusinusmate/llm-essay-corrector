@@ -1,6 +1,6 @@
 # LLM Essay Corrector — Correção Automatizada de Redações ENEM via LLM
 
-> Material complementar do artigo: *[título do artigo a ser inserido]*
+> Material complementar do artigo: **Avaliação Automatizada de Redações com Grandes Modelos de Linguagem: Um Estudo Experimental no Contexto do ENEM**
 
 Este repositório contém o código-fonte, os dados e os notebooks de análise utilizados no experimento descrito no artigo. O objetivo é avaliar a viabilidade do uso de Large Language Models (LLMs) como corretores automatizados de redações no formato ENEM, comparando as notas atribuídas pelo modelo com as notas oficiais de referência.
 
@@ -31,15 +31,15 @@ Este experimento investiga se um LLM (especificamente o modelo **GPT**) é capaz
 
 O pipeline de correção automatizada segue três etapas sequenciais, análogas ao processo oficial de correção do ENEM:
 
-### 1. Primeira Correção (Prompt 1 — *zero-shot*)
+### 1. Primeira Correção (Prompt 1 — zero-shot)
 
 Cada redação é submetida ao LLM com um prompt **zero-shot** que descreve os critérios das 5 competências do ENEM. O modelo retorna um JSON com as notas de cada competência e uma breve descrição.
 
-### 2. Segunda Correção (Prompt 2 — *few-shot*)
+### 2. Segunda Correção (Prompt 2 — few-shot)
 
 A mesma redação é submetida novamente ao LLM, desta vez com um prompt **few-shot** que inclui exemplos de redações já corrigidas (com notas de referência), além dos critérios. Essa abordagem visa reduzir a variância das notas.
 
-### 3. Detecção de Discrepância e Terceira Correção (Prompt 3 — *few-shot* com contexto de arbitragem)
+### 3. Detecção de Discrepância e Terceira Correção (Prompt 3 — few-shot com contexto de arbitragem)
 
 Após as duas primeiras correções, o sistema verifica se há **discrepância** entre as notas atribuídas. Uma discrepância é definida como uma diferença ≥ 40 pontos em qualquer competência individual entre os dois corretores.
 
@@ -56,10 +56,10 @@ Após as duas primeiras correções, o sistema verifica se há **discrepância**
 
 Os três prompts utilizados estão disponíveis no diretório [`prompts/`](prompts/):
 
-| Arquivo | Estratégia | Descrição |
-|---|---|---|
-| `prompt1.txt` | Zero-shot | Critérios das 5 competências, sem exemplos |
-| `prompt2.txt` | Few-shot | Critérios + exemplos de redações corrigidas |
+| Arquivo       | Estratégia            | Descrição                                            |
+| ------------- | --------------------- | ---------------------------------------------------- |
+| `prompt1.txt` | Zero-shot             | Critérios das 5 competências, sem exemplos           |
+| `prompt2.txt` | Few-shot              | Critérios + exemplos de redações corrigidas          |
 | `prompt3.txt` | Few-shot (arbitragem) | Critérios + exemplos + contexto de terceiro corretor |
 
 ---
@@ -118,8 +118,8 @@ llm-essay-corrector/
 ### 1. Clonar o repositório
 
 ```bash
-git clone https://github.com/<usuario>/llm-essay-corrector.git
-cd llm-essay-corrector
+git clone https://github.com/Ilusinusmate/enemLLMWEI2026
+cd enemLLMWEI2026
 ```
 
 ### 2. Criar e ativar ambiente virtual
@@ -157,6 +157,7 @@ python -m src.main
 ```
 
 O script irá:
+
 1. Ler as redações de `data/train_data.xlsx`
 2. Submeter cada redação aos 3 prompts via API da OpenAI
 3. Salvar os resultados em `data/result_data.xlsx`
@@ -172,6 +173,7 @@ jupyter notebook notebooks/analysis.ipynb
 ```
 
 O notebook realiza:
+
 - Cálculo das notas finais por competência (mediana das correções)
 - Detecção de discrepâncias entre correções
 - Comparação com notas oficiais de referência
@@ -187,25 +189,25 @@ Os resultados da análise (gráficos e tabelas) são exportados para `notebooks/
 
 Contém as redações utilizadas no experimento com as respectivas notas oficiais:
 
-| Coluna | Descrição |
-|---|---|
-| `TEMA` | Tema da redação |
-| `REDAÇÃO` | Texto integral da redação |
+| Coluna              | Descrição                                          |
+| ------------------- | -------------------------------------------------- |
+| `TEMA`              | Tema da redação                                    |
+| `REDAÇÃO`           | Texto integral da redação                          |
 | `NOTA 1` a `NOTA 5` | Notas oficiais de referência para cada competência |
-| `NOTA TOTAL` | Soma das 5 competências (nota oficial total) |
+| `NOTA TOTAL`        | Soma das 5 competências (nota oficial total)       |
 
 ### `data/result_data.xlsx` — Resultados do LLM
 
 Contém os mesmos dados de entrada acrescidos das notas atribuídas pelo LLM:
 
-| Coluna | Descrição |
-|---|---|
-| `LLM1_competencia{1-5}` | Notas da 1ª correção (zero-shot) |
-| `LLM1_TOTAL` | Total da 1ª correção |
-| `LLM2_competencia{1-5}` | Notas da 2ª correção (few-shot) |
-| `LLM2_TOTAL` | Total da 2ª correção |
-| `LLM3_competencia{1-5}` | Notas da 3ª correção (arbitragem) |
-| `LLM3_TOTAL` | Total da 3ª correção |
+| Coluna                                      | Descrição                                      |
+| ------------------------------------------- | ---------------------------------------------- |
+| `LLM1_competencia{1-5}`                     | Notas da 1ª correção (zero-shot)               |
+| `LLM1_TOTAL`                                | Total da 1ª correção                           |
+| `LLM2_competencia{1-5}`                     | Notas da 2ª correção (few-shot)                |
+| `LLM2_TOTAL`                                | Total da 2ª correção                           |
+| `LLM3_competencia{1-5}`                     | Notas da 3ª correção (arbitragem)              |
+| `LLM3_TOTAL`                                | Total da 3ª correção                           |
 | `RESULTADO 1`, `RESULTADO 2`, `RESULTADO 3` | JSON bruto retornado pelo LLM em cada correção |
 
 ### `notebooks/data/analysis_result.xlsx` — Resultado Final da Análise
@@ -218,15 +220,15 @@ Contém as notas finais consolidadas (`FINAL_competencia{1-5}`, `FINAL_TOTAL`), 
 
 O notebook [`notebooks/analysis.ipynb`](notebooks/analysis.ipynb) gera as seguintes visualizações:
 
-| Arquivo | Descrição |
-|---|---|
-| `barplot_medias.png` | Comparação de médias por competência (oficial vs. LLM) |
-| `boxplot_erros_por_corretor.png` | Distribuição dos erros por corretor |
-| `heatmap_mae.png` | Heatmap do MAE por competência e corretor |
-| `hist_erros.png` | Histograma da distribuição de erros |
-| `scatter_real_vs_final.png` | Dispersão: nota oficial × nota final do LLM |
-| `total_por_redacao.png` | Nota total por redação (oficial vs. LLM) |
-| `variancia_erros.png` | Variância dos erros entre corretores |
+| Arquivo                          | Descrição                                              |
+| -------------------------------- | ------------------------------------------------------ |
+| `barplot_medias.png`             | Comparação de médias por competência (oficial vs. LLM) |
+| `boxplot_erros_por_corretor.png` | Distribuição dos erros por corretor                    |
+| `heatmap_mae.png`                | Heatmap do MAE por competência e corretor              |
+| `hist_erros.png`                 | Histograma da distribuição de erros                    |
+| `scatter_real_vs_final.png`      | Dispersão: nota oficial × nota final do LLM            |
+| `total_por_redacao.png`          | Nota total por redação (oficial vs. LLM)               |
+| `variancia_erros.png`            | Variância dos erros entre corretores                   |
 
 ---
 
